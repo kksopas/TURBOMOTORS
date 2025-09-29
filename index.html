@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurboMotors - Concesionario</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background: #111;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      padding: 20px;
+    }
+    .car-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .car-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .editable {
+      border: 1px dashed transparent;
+    }
+    .editable:focus {
+      border: 1px dashed #007bff;
+      outline: none;
+      background: #eef7ff;
+    }
+    .toolbar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      font-weight: bold;
+    }
+    .toolbar:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="editable" contenteditable="true">TurboMotors</h1>
+    <p class="editable" contenteditable="true">Tu concesionario de confianza 🚗🔥</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div class="container" id="catalogo">
+    <h2 class="editable" contenteditable="true">Catálogo de Vehículos</h2>
+
+    <div class="car-card">
+      <img src="https://via.placeholder.com/600x300?text=Coche+Deportivo" alt="Coche Deportivo">
+      <h3 class="editable" contenteditable="true">Coche Deportivo</h3>
+      <p class="editable" contenteditable="true">Potencia y velocidad en un solo vehículo. Ideal para amantes de la adrenalina.</p>
+    </div>
+
+    <div class="car-card">
+      <img src="https://via.placeholder.com/600x300?text=SUV+Familiar" alt="SUV Familiar">
+      <h3 class="editable" contenteditable="true">SUV Familiar</h3>
+      <p class="editable" contenteditable="true">Comodidad y espacio para toda la familia, con la seguridad que necesitas.</p>
+    </div>
+  </div>
+
+  <footer id="contacto">
+    <p class="editable" contenteditable="true">📍 Dirección: Avenida Principal 123, Ciudad</p>
+    <p class="editable" contenteditable="true">📞 Teléfono: +34 600 123 456</p>
+    <p class="editable" contenteditable="true">✉️ Email: contacto@turbomotors.com</p>
+  </footer>
+
+  <!-- Botón de guardar -->
+  <div class="toolbar" onclick="guardarCambios()">💾 Guardar Cambios</div>
+
+  <script>
+    // Cargar cambios desde localStorage al inicio
+    window.onload = () => {
+      const guardado = localStorage.getItem("turbomotorsContent");
+      if (guardado) {
+        document.body.innerHTML = guardado;
+        // Volvemos a conectar la función guardar
+        document.querySelector(".toolbar").onclick = guardarCambios;
+      }
+    };
+
+    // Guardar los cambios actuales en localStorage
+    function guardarCambios() {
+      localStorage.setItem("turbomotorsContent", document.body.innerHTML);
+      alert("✅ Cambios guardados correctamente.");
+    }
+  </script>
+</body>
+</html>
